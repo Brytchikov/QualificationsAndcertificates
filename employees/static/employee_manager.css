@@ -1,0 +1,113 @@
+:root { --u: calc(100vw / 1920); }   /* запасной вариант для старых браузеров */
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; }
+
+body {
+    background: #fff;
+    color: #000;
+    font-family: Arial, "Liberation Sans", Helvetica, sans-serif;
+    container-type: inline-size;      /* ширина body без полосы прокрутки */
+}
+
+/* 1 «пиксель макета» = 1/1920 ширины контента (без полосы прокрутки) */
+@supports (width: 1cqw) {
+    .page { --u: calc(100cqw / 1920); }
+}
+
+.page {
+    position: relative;
+    width: 100%;
+    padding-bottom: calc(60 * var(--u));
+    overflow-x: hidden;
+}
+
+/* Приветствие */
+.title {
+    position: absolute;
+    left: calc(950 * var(--u));
+    top: calc(76 * var(--u));
+    transform: translate(-50%, -50%);
+    margin: 0;
+    font-size: calc(36 * var(--u));
+    font-weight: 400;
+    white-space: nowrap;
+}
+
+/* Выйти */
+.logout {
+    position: absolute;
+    left: calc(1777 * var(--u));
+    top: calc(66 * var(--u));
+    transform: translateY(-50%);
+    margin: 0;
+}
+.logout button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #f00;
+    font: inherit;
+    font-size: calc(36 * var(--u));
+    line-height: 1;
+    cursor: pointer;
+}
+
+/* Таблица: 7 колонок по 270, шапка 160, строка 160 */
+.table {
+    width: calc(1890 * var(--u));
+    margin: calc(230 * var(--u)) 0 0 calc(15 * var(--u));
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+.table th,
+.table td {
+    border: 1px solid #000;
+    padding: calc(6 * var(--u));
+    text-align: center;
+    vertical-align: middle;
+    overflow-wrap: anywhere;
+}
+.table th {
+    height: calc(160 * var(--u));
+    font-size: calc(36 * var(--u));
+    font-weight: 400;
+    line-height: 1.2;
+}
+.table td {
+    height: calc(160 * var(--u));
+    font-size: calc(26 * var(--u));
+}
+.table a { color: #000; }
+
+/* Кнопки */
+.btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #000;
+    background: #fff;
+    color: #000;
+    font-family: inherit;
+    font-size: calc(36 * var(--u));
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* x=40, y=690, 420×120 */
+.btn--report {
+    width: calc(420 * var(--u));
+    height: calc(120 * var(--u));
+    margin: calc(140 * var(--u)) 0 0 calc(40 * var(--u));
+}
+
+/* x=44, y=868, 260×90 */
+.btn--add {
+    width: calc(260 * var(--u));
+    height: calc(90 * var(--u));
+    margin: calc(58 * var(--u)) 0 0 calc(44 * var(--u));
+    padding: 0;
+}

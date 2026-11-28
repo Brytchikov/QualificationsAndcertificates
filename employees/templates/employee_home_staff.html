@@ -1,0 +1,54 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Мои сертификаты</title>
+    <link rel="stylesheet" href="{% static 'employee_staff.css' %}">
+</head>
+<body>
+<div class="page">
+    <h1 class="title">Добро пожаловать, {{ user_name }}!</h1>
+
+    <form class="logout" method="post" action="{% url 'employee_logout' %}">
+        {% csrf_token %}
+        <button type="submit">Выход</button>
+    </form>
+
+    {% if messages %}
+    <div class="messages" style="margin:10px 0;">
+        {% for message in messages %}
+        <p class="message message--{{ message.tags }}">{{ message }}</p>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <table class="table">
+        <thead>
+        <tr>
+            <th>Дата получения<br>сертификата</th>
+            <th>Вид сертификата</th>
+            <th>Срок действия<br>сертификата</th>
+            <th>Прикрепленный файл</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for r in certificates %}
+        <tr>
+            <td>{% if r.issue_date %}{{ r.issue_date|date:"d.m.Y" }}{% endif %}</td>
+            <td>{{ r.type }}</td>
+            <td>{% if r.expiry_date %}{{ r.expiry_date|date:"d.m.Y" }}{% else %}Бессрочный{% endif %}</td>
+            <td>{% if r.file_name %}<a href="{% url 'certificate_download' r.certificate_id %}">{{ r.file_name }}</a>{% endif %}</td>
+        </tr>
+        {% empty %}
+        <tr><td></td><td></td><td></td><td></td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a class="btn btn--report" href="{% url 'employee_report' %}">Сформировать отчёт</a>
+    <a class="btn btn--add" href="{% url 'employee_certificate_add' %}">Добавить сертификат</a>
+</div>
+</body>
+</html>

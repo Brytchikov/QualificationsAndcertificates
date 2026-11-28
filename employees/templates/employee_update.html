@@ -1,0 +1,68 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <title>Обновить данные сотрудника</title>
+    <link rel="stylesheet" href="{% static 'styles6.css' %}">
+</head>
+<body>
+<div class="screen panel">
+
+    <h1 class="panel__title">Обновить данные сотрудника</h1>
+    <a class="panel__corner" href="{% url 'panel_home' %}">Назад</a>
+
+    <!-- Поиск -->
+    <form class="panel__search" method="get">
+        <input type="text" name="q" value="{{ query }}" placeholder="Поиск сотрудников" autocomplete="off">
+        <button type="submit">Найти</button>
+    </form>
+
+    <!-- Сообщения -->
+    {% if messages %}
+    <div class="panel__messages">
+        {% for message in messages %}
+        <p class="panel__message panel__message--{{ message.tags }}">{{ message }}</p>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Выбор сотрудника -->
+    <form class="pick__form" method="post">
+        {% csrf_token %}
+
+        <div class="pick__wrap">
+            <table class="panel__table">
+                <thead>
+                    <tr>
+                        <th>ФИО сотрудника</th>
+                        <th>Должность</th>
+                        <th>Электронная почта</th>
+                        <th>Дата приёма</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for e in employees %}
+                    <tr>
+                        <td>
+                            <label>
+                                <input type="radio" name="item" value="{{ e.pk }}">{{ e.full_name }}
+                            </label>
+                        </td>
+                        <td>{{ e.position.name }}</td>
+                        <td>{{ e.email }}</td>
+                        <td>{{ e.hire_date|date:"d.m.Y" }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="4">Ничего не найдено.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <button class="panel__btn panel__btn--left" style="--y:660;" type="submit">Изменить данные</button>
+    </form>
+
+</div>
+</body>
+</html>

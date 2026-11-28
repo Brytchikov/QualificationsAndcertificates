@@ -1,0 +1,32 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <title>Вход в панель администратора</title>
+    <link rel="stylesheet" href="{% static 'styles3.css' %}">
+</head>
+<body>
+<form class="screen login" method="post" novalidate>
+    {% csrf_token %}
+
+    <h1 class="login__title">Вход в панель администратора</h1>
+
+    <label class="login__label" style="--x:76; --y:115;" for="id_username">Логин</label>
+    <input class="login__input" style="--x:59; --y:156;" id="id_username" name="username"
+           type="text" value="{{ data.username }}" autocomplete="username">
+
+    <label class="login__label" style="--x:66; --y:283;" for="id_password">Пароль</label>
+    <input class="login__input" style="--x:59; --y:323;" id="id_password" name="password"
+           type="password" autocomplete="current-password">
+
+    {% if errors %}
+    <div class="login__errors">
+        {% for error in errors %}<p>{{ error }}</p>{% endfor %}
+    </div>
+    {% endif %}
+
+    <button class="login__btn" type="submit">Далее</button>
+</form>
+</body>
+</html>

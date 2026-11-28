@@ -1,0 +1,172 @@
+/* ===== Панель администратора: /panel/ (макет 1440×810) ===== */
+
+body:has(.screen.panel) {
+    margin: 0;
+    overflow: hidden;
+}
+
+.screen.panel {
+    --u: min(calc(100vw / 1440), calc(100vh / 810));
+
+    width: calc(1440 * var(--u));
+    height: calc(810 * var(--u));
+    margin: 0 auto;
+    position: relative;
+    background: #fff;
+    color: #000;
+    font-family: Arial, "Liberation Sans", sans-serif;
+}
+
+/* Заголовок: центр x = 733, центр y = 27 */
+.panel__title {
+    position: absolute;
+    left: calc(233 * var(--u));
+    width: calc(1000 * var(--u));
+    top: calc(5 * var(--u));
+    margin: 0;
+    font-size: calc(26 * var(--u));
+    line-height: calc(44 * var(--u));
+    font-weight: 400;
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* «Выход» */
+.panel__logout {
+    position: absolute;
+    left: calc(1313 * var(--u));
+    top: calc(12 * var(--u));
+    width: calc(100 * var(--u));
+    margin: 0;
+}
+
+.panel__logout button {
+    width: 100%;
+    height: calc(44 * var(--u));
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #FF0000;
+    font-family: inherit;
+    font-size: calc(26 * var(--u));
+    line-height: calc(44 * var(--u));
+    text-align: center;
+    cursor: pointer;
+}
+
+/* Поиск: рамка (82, 67), 1252×45 */
+.panel__search {
+    position: absolute;
+    left: calc(82 * var(--u));
+    top: calc(67 * var(--u));
+    width: calc(1252 * var(--u));
+    height: calc(45 * var(--u));
+    box-sizing: border-box;
+    margin: 0;
+    border: 1px solid #000;
+}
+
+.panel__search input {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: calc(1130 * var(--u));
+    height: 100%;
+    box-sizing: border-box;
+    padding: 0 calc(24 * var(--u));
+    border: 0;
+    background: none;
+    color: #000;
+    font-family: inherit;
+    font-size: calc(26 * var(--u));
+    outline: none;
+}
+
+.panel__search input::placeholder {
+    color: #000;
+    opacity: 1;
+}
+
+/* «Найти»: (1237, 73), 89×33 */
+.panel__search button {
+    position: absolute;
+    left: calc(1154 * var(--u));
+    top: calc(5 * var(--u));
+    width: calc(89 * var(--u));
+    height: calc(33 * var(--u));
+    box-sizing: border-box;
+    padding: 0;
+    border: 1px solid #000;
+    border-radius: calc(6 * var(--u));
+    background: #fff;
+    color: #000;
+    font-family: inherit;
+    font-size: calc(26 * var(--u));
+    line-height: calc(31 * var(--u));
+    cursor: pointer;
+}
+
+/* Таблица: (11, 171), 1408×239 */
+.panel__table-wrap {
+    position: absolute;
+    left: calc(11 * var(--u));
+    top: calc(171 * var(--u));
+    width: calc(1408 * var(--u));
+    height: calc(239 * var(--u));
+    overflow-y: auto;
+}
+
+.panel__table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    font-size: calc(26 * var(--u));
+    line-height: calc(32 * var(--u));
+    text-align: center;
+}
+
+.panel__table th,
+.panel__table td {
+    border: 1px solid #000;
+    padding: 0;
+    font-weight: 400;
+    overflow-wrap: anywhere;
+}
+
+.panel__table th {
+    height: calc(120 * var(--u));
+    background: #fff;
+    position: sticky;
+    top: 0;
+}
+
+.panel__table td {
+    height: calc(119 * var(--u));
+}
+
+/* Кнопки */
+.panel__btn {
+    position: absolute;
+    top: calc(var(--y) * var(--u));
+    width: calc(306 * var(--u));
+    height: calc(89 * var(--u));
+    box-sizing: border-box;
+    padding: 0 calc(8 * var(--u));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #000;
+    background: #fff;
+    color: #000;
+    font-size: calc(26 * var(--u));
+    line-height: calc(32 * var(--u));
+    text-align: center;
+    text-decoration: none;
+}
+
+.panel__btn:hover {
+    background: #f0f0f0;
+}
+
+.panel__btn--left  { left: calc(30 * var(--u)); }
+.panel__btn--right { left: calc(1096 * var(--u)); }

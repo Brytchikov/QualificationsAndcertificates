@@ -1,0 +1,105 @@
+/* ===== Панель: действия, сообщения, архив ===== */
+
+/* Форма вокруг таблицы и кнопок не влияет на раскладку */
+.panel__actions {
+    display: contents;
+}
+
+button.panel__btn {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* Радиокнопка выбора строки */
+.panel__table input[type="radio"] {
+    width: calc(20 * var(--u));
+    height: calc(20 * var(--u));
+    margin: 0 calc(6 * var(--u)) 0 0;
+    vertical-align: middle;
+    cursor: pointer;
+}
+
+.panel__table label {
+    cursor: pointer;
+}
+
+.panel__table a {
+    color: #0055F0;
+}
+
+/* Сообщения между поиском и таблицей */
+.panel__messages {
+    position: absolute;
+    left: calc(82 * var(--u));
+    top: calc(var(--y, 118) * var(--u));
+    width: calc(1252 * var(--u));
+    height: calc(48 * var(--u));
+    overflow: hidden;
+    font-size: calc(20 * var(--u));
+    line-height: calc(24 * var(--u));
+}
+
+.panel__message {
+    margin: 0;
+}
+
+.panel__message--success { color: #008C00; }
+.panel__message--error   { color: #E81A07; }
+
+/* Страница архива */
+.archive__back {
+    position: absolute;
+    left: calc(1313 * var(--u));
+    top: calc(12 * var(--u));
+    width: calc(100 * var(--u));
+    color: #000;
+    font-size: calc(26 * var(--u));
+    line-height: calc(44 * var(--u));
+    text-align: center;
+    text-decoration: none;
+}
+
+.archive__heading {
+    position: absolute;
+    left: calc(11 * var(--u));
+    top: calc(var(--y) * var(--u));
+    margin: 0;
+    font-size: calc(26 * var(--u));
+    line-height: calc(32 * var(--u));
+    font-weight: 400;
+}
+
+.archive__wrap {
+    position: absolute;
+    left: calc(11 * var(--u));
+    top: calc(var(--y) * var(--u));
+    width: calc(1408 * var(--u));
+    height: calc(var(--h) * var(--u));
+    overflow-y: auto;
+}
+
+.archive__wrap .panel__table {
+    font-size: calc(22 * var(--u));
+}
+
+.archive__wrap .panel__table th { height: calc(60 * var(--u)); }
+.archive__wrap .panel__table td { height: calc(50 * var(--u)); }
+
+.archive__btn {
+    width: calc(400 * var(--u));
+    height: calc(70 * var(--u));
+}
+
+.archive__btn--second {
+    left: calc(460 * var(--u));
+}
+
+/* Ошибки на форме сотрудника: два столбца под полями */
+.register__errors--cols {
+    left: calc(82 * var(--u));
+    top: calc(580 * var(--u));
+    width: calc(1260 * var(--u));
+    column-count: 2;
+    column-gap: calc(40 * var(--u));
+    line-height: calc(26 * var(--u));
+}

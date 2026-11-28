@@ -1,0 +1,19 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <title>Панель управления</title>
+    <link rel="stylesheet" href="{% static 'styles1.css' %}">
+</head>
+<body>
+    <div class="screen entry">
+        <h1 class="entry__title">Панель управления</h1>
+        <p class="entry__subtitle">Авторизация для администратора системы</p>
+
+        <a class="entry__btn entry__btn--register" href="/panel/register-admin/">Регистрация</a>
+        <span class="entry__or">Или</span>
+        <a class="entry__btn entry__btn--login" href="/panel/login/">Войти</a>
+    </div>
+</body>
+</html>

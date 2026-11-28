@@ -1,0 +1,99 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Добавление сертификата</title>
+    <link rel="stylesheet" href="{% static 'certificate_form.css' %}">
+</head>
+<body>
+<div class="page">
+    <h1 class="title">Добро пожаловать, {{ user_name }}!</h1>
+
+    <form class="logout" method="post" action="{% url 'employee_logout' %}">
+        {% csrf_token %}
+        <button type="submit">Выход</button>
+    </form>
+
+    <a class="back" href="{% url 'employee_home' %}">Назад</a>
+
+    <form class="cert" method="post" enctype="multipart/form-data" novalidate>
+        {% csrf_token %}
+        <h2 class="cert__heading">Добавление сертификата</h2>
+
+        <div class="cert__field">
+            <label>Сотрудник</label>
+            <input type="text" value="{{ own_employee.full_name }}" readonly>
+        </div>
+
+        <div class="cert__field">
+            <label for="id_type">Вид сертификата</label>
+            <select id="id_type" name="type">
+                <option value="">— выберите —</option>
+                {% for t in types %}
+                <option value="{{ t.pk }}" data-perpetual="{% if t.is_perpetual %}1{% endif %}"
+                        {% if data.type == t.pk|stringformat:"s" %}selected{% endif %}>{{ t.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="cert__field">
+            <label for="id_qualification">Подтверждаемая квалификация</label>
+            <select id="id_qualification" name="qualification">
+                <option value="">— выберите —</option>
+                {% for q in qualifications %}
+                <option value="{{ q.pk }}" {% if data.qualification == q.pk|stringformat:"s" %}selected{% endif %}>{{ q.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="cert__row">
+            <div class="cert__field">
+                <label for="id_issue_date">Дата получения</label>
+                <input id="id_issue_date" name="issue_date" type="date" value="{{ data.issue_date }}">
+            </div>
+            <div class="cert__field">
+                <label for="id_expiry_date">Срок действия до</label>
+                <input id="id_expiry_date" name="expiry_date" type="date" value="{{ data.expiry_date }}">
+            </div>
+        </div>
+        <p class="cert__hint">Срок действия указывается только для вида «Имеет срок». Бессрочный сертификат не истекает.</p>
+
+        <div class="cert__field">
+            <label for="id_file">Файл сертификата (PDF или PNG, до 30 МБ)</label>
+            <input id="id_file" name="file" type="file" accept=".pdf,.png,application/pdf,image/png">
+        </div>
+
+        {% if errors %}
+        <div class="cert__errors">
+            {% for error in errors %}<p>{{ error }}</p>{% endfor %}
+        </div>
+        {% endif %}
+
+        <div class="cert__buttons">
+            <button class="cert__btn" type="submit">Сохранить</button>
+            <a class="cert__btn cert__btn--cancel" href="{% url 'employee_home' %}">Отменить</a>
+        </div>
+    </form>
+</div>
+
+<script>
+    // Для вида «Бессрочный» поле срока действия блокируется и очищается
+    (function () {
+        var type = document.getElementById('id_type');
+        var expiry = document.getElementById('id_expiry_date');
+
+        function sync() {
+            var option = type.options[type.selectedIndex];
+            var perpetual = option && option.getAttribute('data-perpetual') === '1';
+            expiry.disabled = perpetual;
+            if (perpetual) { expiry.value = ''; }
+        }
+
+        type.addEventListener('change', sync);
+        sync();
+    })();
+</script>
+</body>
+</html>

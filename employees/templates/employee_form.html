@@ -1,0 +1,74 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <title>{% if editing %}Обновление данных сотрудника{% else %}Добавление сотрудника{% endif %}</title>
+    <link rel="stylesheet" href="{% static 'styles2.css' %}">
+</head>
+<body>
+<form class="screen register" method="post" novalidate>
+    {% csrf_token %}
+
+    <h1 class="register__title">{% if editing %}Обновление данных сотрудника{% else %}Добавление сотрудника{% endif %}</h1>
+
+    <!-- Левая колонка -->
+    <label class="register__label" style="--x:89; --y:55;" for="id_full_name">ФИО</label>
+    <input class="register__input" style="--x:82; --y:92;" id="id_full_name" name="full_name"
+           type="text" value="{{ data.full_name }}">
+
+    <label class="register__label" style="--x:88; --y:192;" for="id_birth_date">Дата рождения</label>
+    <input class="register__input" style="--x:80; --y:229;" id="id_birth_date" name="birth_date"
+           type="date" value="{{ data.birth_date }}">
+
+    <label class="register__label" style="--x:94; --y:325;" for="id_email">Электронная почта</label>
+    <input class="register__input" style="--x:80; --y:363;" id="id_email" name="email"
+           type="email" value="{{ data.email }}">
+
+    <label class="register__label" style="--x:85; --y:472;" for="id_position">Должность</label>
+    <input class="register__input" style="--x:82; --y:510;" id="id_position" name="position"
+           type="text" value="{{ data.position }}">
+
+    <!-- Правая колонка -->
+    <label class="register__label" style="--x:921; --y:78;" for="id_username">Логин</label>
+    <input class="register__input" style="--x:916; --y:115;" id="id_username" name="username"
+           type="text" value="{{ data.username }}" autocomplete="off"
+           {% if has_account %}readonly{% endif %}>
+
+    <label class="register__label" style="--x:911; --y:204;" for="id_password">Пароль</label>
+    <input class="register__input" style="--x:916; --y:242;" id="id_password" name="password"
+           type="password" autocomplete="new-password"
+           placeholder="{% if has_account %}без изменений{% endif %}">
+
+    <label class="register__label" style="--x:921; --y:332;" for="id_role">Роль</label>
+    <select class="register__input" style="--x:916; --y:369;" id="id_role" name="role">
+        <option value="">— выберите —</option>
+        {% for r in roles %}
+        <option value="{{ r.pk }}" {% if data.role == r.pk|stringformat:"s" %}selected{% endif %}>{{ r.name }}</option>
+        {% endfor %}
+    </select>
+
+    <label class="register__label" style="--x:921; --y:460;" for="id_hire_date">Дата приёма</label>
+    <input class="register__input" style="--x:916; --y:497;" id="id_hire_date" name="hire_date"
+           type="date" value="{{ data.hire_date }}">
+
+<label class="register__label" style="--x:921; --y:588;" for="id_qualification">Квалификация</label>
+    <input class="register__input" style="--x:916; --y:625;" id="id_qualification" name="qualification"
+           type="text" value="{{ data.qualification }}" placeholder="Через запятую">
+
+    <!-- Ошибки -->
+    {% if errors %}
+    <div class="register__errors register__errors--cols">
+        {% for error in errors %}<p>{{ error }}</p>{% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Кнопки -->
+    <button class="register__btn register__btn--save" type="submit">Сохранить</button>
+    {% if not editing %}
+    <a class="register__btn register__btn--clear" href="{% url 'employee_add' %}">Очистить поля</a>
+    {% endif %}
+    <a class="register__btn register__btn--cancel" href="{% url 'panel_home' %}">Отменить</a>
+</form>
+</body>
+</html>

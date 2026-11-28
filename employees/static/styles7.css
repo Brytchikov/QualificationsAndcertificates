@@ -1,0 +1,144 @@
+/* ===== Страница архива: /panel/archive/ (макет 1440×810) ===== */
+
+body:has(.screen.archive) {
+    margin: 0;
+    overflow: hidden;
+}
+
+.screen.archive {
+    --u: min(calc(100vw / 1440), calc(100vh / 810));
+
+    width: calc(1440 * var(--u));
+    height: calc(810 * var(--u));
+    margin: 0 auto;
+    position: relative;
+    background: #fff;
+    color: #000;
+    font-family: Arial, "Liberation Sans", sans-serif;
+}
+
+/* Заголовок */
+.archive-title {
+    position: absolute;
+    left: calc(233 * var(--u));
+    width: calc(1000 * var(--u));
+    top: calc(5 * var(--u));
+    margin: 0;
+    font-size: calc(26 * var(--u));
+    line-height: calc(44 * var(--u));
+    font-weight: 400;
+    text-align: center;
+}
+
+/* «Назад» */
+.archive-back {
+    position: absolute;
+    left: calc(1313 * var(--u));
+    top: calc(12 * var(--u));
+    width: calc(100 * var(--u));
+    color: #000;
+    font-size: calc(26 * var(--u));
+    line-height: calc(44 * var(--u));
+    text-align: center;
+    text-decoration: none;
+}
+
+/* Сообщения */
+.archive-messages {
+    position: absolute;
+    left: calc(11 * var(--u));
+    top: calc(50 * var(--u));
+    width: calc(1408 * var(--u));
+    font-size: calc(20 * var(--u));
+    line-height: calc(24 * var(--u));
+}
+
+.archive-message { margin: 0; }
+.archive-message--success { color: #008C00; }
+.archive-message--error   { color: #E81A07; }
+
+/* Форма не влияет на раскладку */
+.archive-form { display: contents; }
+
+/* Заголовки таблиц */
+.archive-heading {
+    position: absolute;
+    left: calc(11 * var(--u));
+    top: calc(var(--y) * var(--u));
+    margin: 0;
+    font-size: calc(24 * var(--u));
+    line-height: calc(32 * var(--u));
+    font-weight: 400;
+}
+
+/* Таблицы */
+.archive-wrap {
+    position: absolute;
+    left: calc(11 * var(--u));
+    top: calc(var(--y) * var(--u));
+    width: calc(1408 * var(--u));
+    height: calc(var(--h) * var(--u));
+    overflow-y: auto;
+}
+
+.archive-table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    font-size: calc(22 * var(--u));
+    line-height: calc(28 * var(--u));
+    text-align: center;
+}
+
+.archive-table th,
+.archive-table td {
+    height: calc(50 * var(--u));
+    padding: 0 calc(6 * var(--u));
+    border: 1px solid #000;
+    font-weight: 400;
+    background: #fff;
+    overflow-wrap: anywhere;
+}
+
+.archive-table th {
+    position: sticky;
+    top: 0;
+}
+
+.archive-table a { color: #0055F0; }
+
+.archive-table label { cursor: pointer; }
+
+.archive-table input[type="radio"] {
+    width: calc(20 * var(--u));
+    height: calc(20 * var(--u));
+    margin: 0 calc(8 * var(--u)) 0 0;
+    vertical-align: middle;
+    cursor: pointer;
+}
+
+/* Кнопки: два отдельных места, не пересекаются */
+.archive-btn {
+    position: absolute;
+    top: calc(650 * var(--u));
+    width: calc(380 * var(--u));
+    height: calc(89 * var(--u));
+    box-sizing: border-box;
+    padding: 0 calc(12 * var(--u));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #000;
+    background: #fff;
+    color: #000;
+    font-family: inherit;
+    font-size: calc(24 * var(--u));
+    line-height: calc(30 * var(--u));
+    text-align: center;
+    cursor: pointer;
+}
+
+.archive-btn:hover { background: #f0f0f0; }
+
+.archive-btn--employee    { left: calc(30 * var(--u)); }
+.archive-btn--certificate { left: calc(450 * var(--u)); }

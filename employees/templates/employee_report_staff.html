@@ -1,0 +1,33 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Формирование отчёта</title>
+    <link rel="stylesheet" href="{% static 'report_staff.css' %}">
+</head>
+<body>
+<div class="page">
+    <h1 class="title">Добро пожаловать, {{ user_name }}!</h1>
+
+    <form class="logout" method="post" action="{% url 'employee_logout' %}">
+        {% csrf_token %}
+        <button type="submit">Выход</button>
+    </form>
+
+    <a class="back" href="{% url 'employee_home' %}">Назад</a>
+
+    <div class="report">
+        <h2 class="report__heading">Отчёт по моим сертификатам</h2>
+        <p class="report__text">В отчёт войдут ваши сертификаты: {{ certificates_count }}.</p>
+        <p class="report__text">Выберите формат файла:</p>
+
+        <div class="report__buttons">
+            <a class="report__btn" href="{% url 'employee_report_excel' %}">Скачать Excel (.xlsx)</a>
+            <a class="report__btn" href="{% url 'employee_report_pdf' %}">Скачать PDF</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

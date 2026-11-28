@@ -1,0 +1,88 @@
+/* ===== Стартовая страница панели: /panel/enter/ (макет 1440×810) ===== */
+
+/* Страница не должна прокручиваться из-за холста */
+body:has(.screen.entry) {
+    margin: 0;
+    overflow: hidden;
+}
+
+.screen.entry {
+    /* 1 «пиксель макета» = минимум из доли ширины и доли высоты окна */
+    --u: min(calc(100vw / 1440), calc(100vh / 810));
+
+    width: calc(1440 * var(--u));
+    height: calc(810 * var(--u));
+    margin: 0 auto;              /* центрируем холст по горизонтали */
+    position: relative;
+    background: #fff;
+    color: #000;
+    font-family: Arial, "Liberation Sans", sans-serif;
+    box-sizing: border-box;
+}
+
+.entry__title,
+.entry__subtitle,
+.entry__or,
+.entry__btn {
+    position: absolute;
+    box-sizing: border-box;
+    font-weight: 400;
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+/* Заголовок и подзаголовок: на всю ширину холста, текст по центру */
+.entry__title,
+.entry__subtitle {
+    left: 0;
+    width: 100%;
+    font-size: calc(36 * var(--u));
+    line-height: calc(44 * var(--u));
+}
+
+.entry__title {
+    top: calc(42 * var(--u));
+}
+
+.entry__subtitle {
+    top: calc(146 * var(--u));
+}
+
+/* Кнопки */
+.entry__btn {
+    display: block;
+    min-width: calc(336 * var(--u));
+    padding: 0 calc(20 * var(--u));
+    font-size: calc(26 * var(--u));
+}
+
+/* «Регистрация» */
+.entry__btn--register {
+    left: calc(141 * var(--u));
+    top: calc(603 * var(--u));
+    height: calc(44 * var(--u));
+    line-height: calc(44 * var(--u));
+    background: #55D45A;
+    color: #000;
+}
+
+/* «Или» */
+.entry__or {
+    left: 0;
+    width: 100%;
+    top: calc(600 * var(--u));
+    font-size: calc(26 * var(--u));
+    line-height: calc(44 * var(--u));
+}
+
+/* «Войти» — строго по центру холста */
+.entry__btn--login {
+    left: 50%;
+    transform: translateX(-50%);
+    top: calc(599 * var(--u));
+    height: calc(45 * var(--u));
+    line-height: calc(45 * var(--u));
+    background: #0055F0;
+    color: #fff;
+}

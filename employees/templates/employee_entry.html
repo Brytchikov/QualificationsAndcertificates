@@ -1,0 +1,17 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <title>Сотрудники</title>
+    <link rel="stylesheet" href="{% static 'styles8.css' %}">
+</head>
+<body>
+    <div class="screen entry">
+        <h1 class="entry__title">Добро пожаловать!</h1>
+        <p class="entry__subtitle">Авторизация для сотрудников</p>
+
+        <a class="entry__btn entry__btn--login" href="{% url 'employee_login' %}">Войти</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,100 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <title>Архив</title>
+    <link rel="stylesheet" href="{% static 'styles7.css' %}">
+</head>
+<body>
+<div class="screen panel">
+
+    <h1 class="panel__title">Архив</h1>
+    <a class="archive__back" href="{% url 'panel_home' %}">Назад</a>
+
+    {% if messages %}
+    <div class="panel__messages" style="--y:40;">
+        {% for message in messages %}
+        <p class="panel__message panel__message--{{ message.tags }}">{{ message }}</p>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <form class="panel__actions" method="post">
+        {% csrf_token %}
+
+        <h2 class="archive__heading" style="--y:75;">Сотрудники в архиве</h2>
+        <div class="archive__wrap" style="--y:110; --h:230;">
+            <table class="panel__table">
+                <thead>
+                    <tr>
+                        <th>ФИО сотрудника</th>
+                        <th>Должность</th>
+                        <th>Электронная почта</th>
+                        <th>Дата приёма</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in archived_employees %}
+                    <tr>
+                        <td>
+                            <label>
+                                <input type="radio" name="employee" value="{{ item.employee.pk }}">
+                                {{ item.employee.full_name }}
+                            </label>
+                        </td>
+                        <td>{{ item.employee.position.name }}</td>
+                        <td>{{ item.employee.email }}</td>
+                        <td>{{ item.employee.hire_date|date:"d.m.Y" }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr><td></td><td></td><td></td><td></td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <h2 class="archive__heading" style="--y:360;">Сертификаты в архиве</h2>
+        <div class="archive__wrap" style="--y:395; --h:230;">
+            <table class="panel__table">
+                <thead>
+                    <tr>
+                        <th>ФИО сотрудника</th>
+                        <th>Вид сертификата</th>
+                        <th>Квалификация</th>
+                        <th>Срок действия</th>
+                        <th>Файл</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in archived_certificates %}
+                    <tr>
+                        <td>
+                            <label>
+                                <input type="radio" name="certificate" value="{{ item.certificate.pk }}">
+                                {{ item.certificate.employee.full_name }}
+                            </label>
+                        </td>
+                        <td>{{ item.certificate.type.name }}</td>
+                        <td>{{ item.certificate.qualification.name }}</td>
+                        <td>{% if item.certificate.expiry_date %}{{ item.certificate.expiry_date|date:"d.m.Y" }}{% else %}Бессрочный{% endif %}</td>
+                        <td>
+                            <a href="{% url 'certificate_download' item.certificate.pk %}">Скачать</a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr><td></td><td></td><td></td><td></td><td></td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <button class="panel__btn panel__btn--left archive__btn" style="--y:670;" type="submit"
+                formaction="{% url 'employee_restore' %}">Вернуть сотрудника из архива</button>
+        <button class="panel__btn archive__btn archive__btn--second" style="--y:670;" type="submit"
+                formaction="{% url 'certificate_restore' %}">Вернуть сертификат из архива</button>
+    </form>
+
+</div>
+</body>
+</html>

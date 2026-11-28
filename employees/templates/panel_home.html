@@ -1,0 +1,83 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <title>Панель администратора</title>
+    <link rel="stylesheet" href="{% static 'styles4.css' %}">
+</head>
+<body>
+<div class="screen panel">
+
+    <h1 class="panel__title">Панель администратора</h1>
+
+    <form class="panel__logout" method="post" action="{% url 'panel_logout' %}">
+        {% csrf_token %}
+        <button type="submit">Выход</button>
+    </form>
+
+    <!-- Поиск -->
+    <form class="panel__search" method="get" action="{% url 'panel_home' %}">
+        <input type="text" name="q" value="{{ query }}" placeholder="Поиск сотрудников" autocomplete="off">
+        <button type="submit">Найти</button>
+    </form>
+
+    <!-- Сообщения -->
+    {% if messages %}
+    <div class="panel__messages">
+        {% for message in messages %}
+        <p class="panel__message panel__message--{{ message.tags }}">{{ message }}</p>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Таблица -->
+    <div class="panel__table-wrap">
+        <table class="panel__table">
+            <thead>
+                <tr>
+                    <th>ФИО<br>Сотрудника</th>
+                    <th>Должность<br>сотрудника</th>
+                    <th>Квалификация<br>сотрудника</th>
+                    <th>Вид<br>сертификата</th>
+                    <th>Срок действия<br>сертификата</th>
+                    <th>Файл<br>сертификата</th>
+                    <th>Роль<br>сотрудника</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in rows %}
+                <tr>
+                    <td>{{ row.full_name }}</td>
+                    <td>{{ row.position }}</td>
+                    <td>{{ row.qualification }}</td>
+                    <td>{{ row.certificate_type }}</td>
+                    <td>{% if row.certificate_expires %}{{ row.certificate_expires|date:"d.m.Y" }}{% elif row.certificate_id %}Бессрочный{% endif %}</td>
+                    <td>
+                        {% if row.certificate_id %}
+                        <a href="{% url 'certificate_download' row.certificate_id %}">{{ row.certificate_file }}</a>
+                        {% endif %}
+                    </td>
+                    <td>{{ row.role }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Левая колонка -->
+    <a class="panel__btn panel__btn--left" style="--y:439;" href="{% url 'employee_add' %}">Добавить сотрудника</a>
+    <a class="panel__btn panel__btn--left" style="--y:567;" href="{% url 'employee_update' %}">Обновить данные сотрудника</a>
+    <a class="panel__btn panel__btn--left" style="--y:695;" href="{% url 'employee_archive' %}">Добавить в архив сотрудника</a>
+
+    <!-- Правая колонка -->
+    <a class="panel__btn panel__btn--right" style="--y:439;" href="{% url 'employee_certificates_archive' %}">Добавить сертификат сотрудника в архив</a>
+    <a class="panel__btn panel__btn--right" style="--y:567;" href="{% url 'archive_list' %}">Перейти в архив</a>
+
+</div>
+</body>
+</html>

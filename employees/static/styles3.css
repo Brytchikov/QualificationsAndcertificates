@@ -1,0 +1,101 @@
+/* ===== Вход в панель администратора: /panel/login/ (макет 1440×810) ===== */
+
+body:has(.screen.login) {
+    margin: 0;
+    overflow: hidden;
+}
+
+.screen.login {
+    --u: min(calc(100vw / 1440), calc(100vh / 810));
+
+    width: calc(1440 * var(--u));
+    height: calc(810 * var(--u));
+    margin: 0 auto;
+    position: relative;
+    background: #fff;
+    color: #000;
+    font-family: Arial, "Liberation Sans", sans-serif;
+}
+
+/* Заголовок: центр x = 681, центр y = 64 */
+.login__title {
+    position: absolute;
+    left: calc(181 * var(--u));
+    width: calc(1000 * var(--u));
+    top: calc(42 * var(--u));
+    margin: 0;
+    font-size: calc(26 * var(--u));
+    line-height: calc(44 * var(--u));
+    font-weight: 400;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.login__label {
+    position: absolute;
+    left: calc(var(--x) * var(--u));
+    top: calc(var(--y) * var(--u));
+    font-size: calc(26 * var(--u));
+    line-height: calc(32 * var(--u));
+    white-space: nowrap;
+}
+
+/* Поля ввода: 359×46 */
+.login__input {
+    position: absolute;
+    left: calc(var(--x) * var(--u));
+    top: calc(var(--y) * var(--u));
+    width: calc(359 * var(--u));
+    height: calc(46 * var(--u));
+    box-sizing: border-box;
+    padding: 0 calc(10 * var(--u));
+    border: 1px solid #000;
+    background: #fff;
+    color: #000;
+    font-family: inherit;
+    font-size: calc(22 * var(--u));
+    outline: none;
+}
+
+.login__input:focus {
+    border-color: #0055F0;
+    box-shadow: 0 0 0 1px #0055F0;
+}
+
+/* Ошибки: под полем «Пароль» */
+.login__errors {
+    position: absolute;
+    left: calc(59 * var(--u));
+    top: calc(390 * var(--u));
+    width: calc(500 * var(--u));
+    color: #E81A07;
+    font-size: calc(20 * var(--u));
+    line-height: calc(28 * var(--u));
+}
+
+.login__errors p {
+    margin: 0;
+}
+
+/* Кнопка «Далее»: (465, 677), 433×45 */
+.login__btn {
+    position: absolute;
+    left: calc(465 * var(--u));
+    top: calc(677 * var(--u));
+    width: calc(433 * var(--u));
+    height: calc(45 * var(--u));
+    box-sizing: border-box;
+    padding: 0;
+    border: 1px solid #000;
+    background: #fff;
+    color: #000;
+    font-family: inherit;
+    font-size: calc(26 * var(--u));
+    line-height: calc(43 * var(--u));
+    text-align: center;
+    cursor: pointer;
+}
+
+.login__btn:hover {
+    background: #f0f0f0;
+}

@@ -1,0 +1,66 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <title>Добавить сертификаты сотрудника в архив</title>
+    <link rel="stylesheet" href="{% static 'styles6.css' %}">
+</head>
+<body>
+<div class="screen panel">
+
+    <h1 class="panel__title">Добавить сертификаты сотрудника в архив</h1>
+    <a class="panel__corner" href="{% url 'panel_home' %}">Назад</a>
+
+    <!-- Поиск -->
+    <form class="panel__search" method="get">
+        <input type="text" name="q" value="{{ query }}" placeholder="Поиск сотрудников" autocomplete="off">
+        <button type="submit">Найти</button>
+    </form>
+
+    <!-- Сообщения -->
+    {% if messages %}
+    <div class="panel__messages">
+        {% for message in messages %}
+        <p class="panel__message panel__message--{{ message.tags }}">{{ message }}</p>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Выбор сотрудника -->
+    <form class="pick__form" method="post">
+        {% csrf_token %}
+
+        <div class="pick__wrap">
+            <table class="panel__table">
+                <thead>
+                    <tr>
+                        <th>ФИО сотрудника</th>
+                        <th>Должность</th>
+                        <th>Сертификатов</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for e in employees %}
+                    <tr>
+                        <td>
+                            <label>
+                                <input type="radio" name="item" value="{{ e.pk }}">{{ e.full_name }}
+                            </label>
+                        </td>
+                        <td>{{ e.position.name }}</td>
+                        <td>{{ e.n }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="3">Ничего не найдено.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <button class="panel__btn panel__btn--left" style="--y:660;" type="submit">Добавить сертификаты в архив</button>
+    </form>
+
+</div>
+</body>
+</html>

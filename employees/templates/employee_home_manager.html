@@ -1,0 +1,60 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Сертификаты сотрудников</title>
+    <link rel="stylesheet" href="{% static 'employee_manager.css' %}">
+</head>
+<body>
+<div class="page">
+    <h1 class="title">Добро пожаловать, {{ user_name }}!</h1>
+
+    <form class="logout" method="post" action="{% url 'employee_logout' %}">
+        {% csrf_token %}
+        <button type="submit">Выйти</button>
+    </form>
+
+    {% if messages %}
+    <div class="messages" style="margin:10px 0;">
+        {% for message in messages %}
+        <p class="message message--{{ message.tags }}">{{ message }}</p>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <table class="table">
+        <thead>
+        <tr>
+            <th>ФИО<br>Сотрудника</th>
+            <th>Должность<br>сотрудника</th>
+            <th>Квалификация<br>сотрудника</th>
+            <th>Вид<br>сертификата</th>
+            <th>Срок действия<br>сертификата</th>
+            <th>Файл<br>сертификата</th>
+            <th>Статус<br>сертификата</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for r in certificates %}
+        <tr>
+            <td>{{ r.full_name }}</td>
+            <td>{{ r.position }}</td>
+            <td>{{ r.qualification }}</td>
+            <td>{{ r.type }}</td>
+            <td>{% if r.expiry_date %}{{ r.expiry_date|date:"d.m.Y" }}{% elif r.certificate_id %}Бессрочный{% endif %}</td>
+            <td>{% if r.certificate_id and r.file_name %}<a href="{% url 'certificate_download' r.certificate_id %}">{{ r.file_name }}</a>{% endif %}</td>
+            <td>{{ r.status }}</td>
+        </tr>
+        {% empty %}
+        <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a class="btn btn--report" href="{% url 'employee_report' %}">Сформировать отчёт</a>
+    <a class="btn btn--add" href="{% url 'employee_certificate_add' %}">Добавить сертификат</a>
+</div>
+</body>
+</html>

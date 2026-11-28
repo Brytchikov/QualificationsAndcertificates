@@ -1,0 +1,96 @@
+/* ===== Регистрация администратора: /panel/register-admin/ (макет 1440×810) ===== */
+
+body:has(.screen.register) {
+    margin: 0;
+    overflow: hidden;
+}
+
+.screen.register {
+    --u: min(calc(100vw / 1440), calc(100vh / 810));
+
+    width: calc(1440 * var(--u));
+    height: calc(810 * var(--u));
+    margin: 0 auto;
+    position: relative;
+    background: #fff;
+    color: #000;
+    font-family: Arial, "Liberation Sans", sans-serif;
+}
+
+.register__title {
+    position: absolute;
+    left: calc(394 * var(--u));
+    width: calc(1000 * var(--u));
+    top: calc(12 * var(--u));
+    margin: 0;
+    font-size: calc(26 * var(--u));
+    line-height: calc(44 * var(--u));
+    font-weight: 400;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.register__label {
+    position: absolute;
+    left: calc(var(--x) * var(--u));
+    top: calc(var(--y) * var(--u));
+    font-size: calc(26 * var(--u));
+    line-height: calc(32 * var(--u));
+    white-space: nowrap;
+}
+
+.register__input {
+    position: absolute;
+    left: calc(var(--x) * var(--u));
+    top: calc(var(--y) * var(--u));
+    width: calc(343 * var(--u));
+    height: calc(52 * var(--u));
+    box-sizing: border-box;
+    padding: 0 calc(10 * var(--u));
+    border: 1px solid #000;
+    background: #fff;
+    color: #000;
+    font-family: inherit;
+    font-size: calc(22 * var(--u));
+    outline: none;
+}
+
+.register__input:focus {
+    border-color: #0055F0;
+    box-shadow: 0 0 0 1px #0055F0;
+}
+
+.register__errors {
+    position: absolute;
+    left: calc(916 * var(--u));   /* под полем «Пароль» */
+    top: calc(330 * var(--u));
+    width: calc(450 * var(--u));
+    color: #E81A07;
+    font-size: calc(20 * var(--u));
+    line-height: calc(28 * var(--u));
+}
+
+.register__errors p {
+    margin: 0;
+}
+
+.register__btn {
+    position: absolute;
+    top: calc(722 * var(--u));
+    height: calc(45 * var(--u));
+    line-height: calc(45 * var(--u));
+    padding: 0;
+    border: 0;
+    box-sizing: border-box;
+    display: block;
+    font-family: inherit;
+    font-size: calc(26 * var(--u));
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.register__btn--save   { left: calc(249 * var(--u)); width: calc(230 * var(--u)); background: #008C00; color: #fff; }
+.register__btn--clear  { left: calc(600 * var(--u)); width: calc(231 * var(--u)); background: #FF6A00; color: #000; }
+.register__btn--cancel { left: calc(916 * var(--u)); width: calc(328 * var(--u)); background: #E81A07; color: #fff; }
